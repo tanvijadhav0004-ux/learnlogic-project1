@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% from "macros.html" import card %}{% from
+"macros.html" import chips with context %} {% block title %}LearnLogic –
+Functional Requirements{% endblock %}{% block body %}
+<section class="hero">
+    <h1>LearnLogic Functional Requirements</h1>
+    <p>
+        This page describes the core functionalities of LearnLogic, an interactive
+        educational platform designed to make college learning simple, smart, and
+        organized.
+    </p>
+    <a class="btn" href="{{ url_for('materials') }}">Browse materials</a>
+    <a class="btn alt" href="{{ url_for('quiz_list') }}">Take a quiz</a>
+    <a class="btn alt" href="{{ url_for('python_learning') }}">Learn Python</a>
+</section>
+{{ chips() }}
+<h2>Functional requirements</h2>
+<div class="grid">
+    {% for i,t,e,items in features %}{% call card(i,t) %}
+    <ul>
+        {% for x in items %}
+        <li>{{x}}</li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for(e) }}">Open {{t|lower}}</a>{% endcall %}{% endfor %}
+</div>
+<h2>Technical requirements</h2>
+<div class="grid">
+    {% for i,t,d in tech %}{% call card(i,t) %}
+    <p>{{d}}</p>
+    {% endcall %}{% endfor %}
+</div>
+<h2>Goals and benefits</h2>
+<div class="grid">
+    {% for i,t in goals %}{% call card(i,t) %}{% endcall %}{% endfor %}
+</div>
+{% endblock %}

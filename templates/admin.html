@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}<h1>{{ 'Edit material' if item else 'Upload study material' }}</h1>
+<form method="post" enctype="multipart/form-data" class="card"><input type="hidden" name="csrf"
+        value="{{session.csrf}}">
+    <label>Title<input name="title" required value="{{item.title if item}}"></label>
+    <label>Subject<select name="subject">{% for x in subjects %}<option {% if item and x==item.subject %}selected{%
+                endif %}>{{x}}</option>{% endfor %}</select></label>
+    <label>Description<textarea name="description" required>{{item.description if item}}</textarea></label>
+    <label>File (max 10 MB{{ ', leave empty to keep current' if item }})<input type="file" name="file" id="file"
+            accept=".pdf,.ppt,.pptx,.doc,.docx" {{ 'required' if not item }}></label>
+    <button class="btn">Save material</button>
+</form>
+<h2>Uploaded materials</h2>{% for m in rows %}<div class="card row"><span>{{m.title}} ({{m.subject}})</span><a
+        href="{{ url_for('admin', mid=m.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('delete', mid=m.id) }}" data-confirm="Delete this material?"><input
+            type="hidden" name="csrf" value="{{session.csrf}}"><button class="btn">Delete</button></form>
+</div>
+{% else %}<p>Nothing uploaded yet.</p>{% endfor %}{% endblock %}

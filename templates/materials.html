@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Study Materials | LearnLogic{% endblock %}
+{% block content %}
+{% set notes = [
+('Python', 'Python Basics', 'Variables, loops and functions.',
+['A variable stores a value: x = 10', 'Common types: int, float, str, bool, list', 'for and while repeat code', 'def
+creates a function'],
+'for i in range(1, 4):\n print(i)'),
+('C Programming', 'C Fundamentals', 'Structure of a C program.',
+['Execution starts at main()', 'Declare a variable before using it', 'printf() prints and scanf() reads', 'Array
+indexing starts at 0'],
+'#include <stdio.h>\nint main(void) {\n printf("Hello");\n return 0;\n}'),
+    ('Java', 'Java OOP', 'Classes, objects and OOP ideas.',
+    ['A class is a blueprint for objects', 'Objects are created with new', 'Main ideas: encapsulation, inheritance,
+    polymorphism, abstraction', 'Java compiles to bytecode that runs on the JVM'],
+    'public class Main {\n public static void main(String[] args) {\n System.out.println("Hello");\n }\n}'),
+    ('DBMS', 'DBMS and SQL', 'Keys, normalization and queries.',
+    ['A primary key uniquely identifies a row', 'A foreign key links two tables', 'Normalization reduces redundancy',
+    'ACID: atomicity, consistency, isolation, durability'],
+    'SELECT name FROM students\nWHERE marks > 60;'),
+    ('English', 'English Grammar', 'Tenses and sentence basics.',
+    ['Simple present: She goes to college.', 'Simple past: She went to college.', 'Simple future: She will go to
+    college.', 'A singular subject takes a singular verb'],
+    'He writes. / They write.')
+    ] %}
+
+    <h2><i class="bi bi-journal-bookmark"></i> Study Materials</h2>
+    {% if session.admin %}
+    <a class="btn btn-main mb-3" href="{{ url_for('admin') }}"><i class="bi bi-plus-circle"></i> Add / Manage
+        Material</a>
+    {% endif %}
+
+    <form method="get" action="{{ url_for('materials') }}" class="row g-2 mb-4">
+        <div class="col-md-6"><input class="form-control" type="search" name="q" value="{{ q }}" placeholder="Search"
+                aria-label="Search"></div>
+        <div class="col-md-3">
+            <select class="form-select" name="subject" aria-label="Subject filter">
+                <option value="">All subjects</option>
+                {% for s in SUBJECTS %}<option value="{{ s }}" {{ 'selected' if subject==s }}>{{ s }}</option>{% endfor
+                %}
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button class="btn btn-main flex-fill">Filter</button>
+            <a class="btn btn-outline-secondary flex-fill" href="{{ url_for('materials') }}">Reset</a>
+        </div>
+    </form>
+
+    <h4>Study Notes</h4>
+    <div class="row g-3 mb-4">
+        {% for sub, title, desc, points, code in notes %}
+        {% if (not subject or subject == sub) and (not q or q|lower in (title ~ ' ' ~ desc ~ ' ' ~ points|join('
+        '))|lower) %}
+        <div class="col-md-6">
+            <div class="card p-3 h-100">
+                <span class="badge grad align-self-start">{{ sub }}</span>
+                <h5 class="mt-2">{{ title }}</h5>
+                <p>{{ desc }}</p>
+                <details>
+                    <summary class="btn btn-sm btn-main">Read notes</summary>
+                    <ul class="mt-3">{% for p in points %}<li>{{ p }}</li>{% endfor %}</ul>
+                    <pre class="bg-dark text-light p-3 rounded">{{ code }}</pre>
+                </details>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <h4>Uploaded Files</h4>
+    <div class="row g-3">
+        {% for m in rows %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card p-3 h-100">
+                <span class="badge grad align-self-start">{{ m.subject }}</span>
+                <h5 class="mt-2 text-break">{{ m.title }}</h5>
+                <p class="text-break">{{ m.description }}</p>
+                <div class="d-flex flex-wrap gap-2 mt-auto">
+                    {% if m.filename.endswith('.pdf') %}
+                    <a class="btn btn-sm btn-outline-primary" target="_blank"
+                        href="{{ url_for('get_file', mid=m.id, mode='view') }}">View</a>
+                    {% endif %}
+                    <a class="btn btn-sm btn-main"
+                        href="{{ url_for('get_file', mid=m.id, mode='download') }}">Download</a>
+                    {% if session.admin %}
+                    <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('admin', edit=m.id) }}">Edit /
+                        Delete</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-info">No uploaded files yet.</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endblock %}

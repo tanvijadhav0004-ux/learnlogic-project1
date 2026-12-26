@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h2>Python Learning</h2>
+    {% for name, info, code, output, task in [
+    ('Variables','A variable is a named reference to a value.','x = 5\nprint(x + 2)','7','Swap the values of two
+    variables.'),
+    ('Data Types','Common types are int, float, str and bool.','print(type(3.5).__name__)','float','Convert "25" to an
+    integer and add 5.'),
+    ('Loops','Loops repeat a block of code.','for i in range(3):\n print(i, end="")','012','Print the table of 7.'),
+    ('Functions','A function is a reusable block that can return a value.','def sq(n):\n return n *
+    n\nprint(sq(4))','16','Write a function to check for even numbers.'),
+    ('Lists','A list is an ordered, changeable collection.','a = [1, 2]\na.append(3)\nprint(len(a))','3','Find the
+    largest number in a list.')] %}
+    <div class="card p-4 mb-3">
+        <h4>{{ name }}</h4>
+        <p>{{ info }}</p>
+        <pre class="bg-dark text-light p-3 rounded">{{ code }}</pre>
+        <label>Predict the output:</label>
+        <div class="input-group mb-2"><input class="form-control"><button class="btn btn-main check"
+                data-answer="{{ output }}">Check</button></div>
+        <div class="result mb-2" aria-live="polite"></div>
+        <p><b>Practice:</b> {{ task }}</p>
+        <form method="post"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><input type="hidden"
+                name="topic" value="{{ name }}">
+            <button class="btn btn-sm btn-outline-success">Mark complete</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+    document.querySelectorAll('.check').forEach(b => b.onclick = () => {
+        const card = b.closest('.card');
+        const ok = card.querySelector('.input-group input').value.trim() === b.dataset.answer;
+        const out = card.querySelector('.result');
+        out.textContent = ok ? 'Correct!' : 'Not yet. Trace the code again.';
+        out.className = 'result mb-2 ' + (ok ? 'text-success' : 'text-danger');
+    });
+</script>
+{% endblock %}

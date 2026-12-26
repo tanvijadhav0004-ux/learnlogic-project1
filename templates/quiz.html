@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ subject }} Quiz</h2>
+{% for s in SUBJECTS %}<a class="btn btn-sm btn-outline-primary me-1 mb-2" href="{{ url_for('quiz', subject=s) }}">{{ s
+    }}</a>{% endfor %}
+{% if score is not none %}<div class="alert alert-info">Score: {{ score }}/{{ questions|length }}. {{ 'Great work!' if
+    score == questions|length else 'Review the answers and retry.' }}</div>{% endif %}
+<form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    {% for text, options, correct in questions %}
+    {% set n = loop.index0 %}
+    <div class="card p-3 mb-3">
+        <h6>{{ loop.index }}. {{ text }}</h6>
+        {% for o in options %}<label class="form-check"><input class="form-check-input" type="radio" name="q{{ n }}"
+                value="{{ loop.index0 }}" required {{ 'checked' if answers and answers[n]==loop.index0 }}> {{ o
+            }}</label>{% endfor %}
+        {% if answers %}<div class="{{ 'text-success' if answers[n] == correct else 'text-danger' }}">Correct answer: {{
+            options[correct] }}</div>{% endif %}
+    </div>
+    {% endfor %}
+    <button class="btn btn-main">Submit</button>
+</form>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}LearnLogic – Functional Requirements{% endblock %}
+{% macro feature(icon, title, points, end) %}
+<div class="col-md-6 col-lg-4">
+    <div class="card h-100 p-4">
+        <i class="bi bi-{{ icon }} icon"></i>
+        <h4>{{ title }}</h4>
+        <ul>{% for p in points.split(';') %}<li>{{ p }}</li>{% endfor %}</ul>
+        <a class="btn btn-main mt-auto" href="{{ url_for(end) }}">Open</a>
+    </div>
+</div>
+{% endmacro %}
+{% block content %}
+<header class="grad text-center py-5">
+    <div class="container">
+        <h1 class="fw-bold">LearnLogic Functional Requirements</h1>
+        <p class="lead">This page describes the core functionalities of LearnLogic, an interactive educational platform
+            designed to make college learning simple, smart, and organized.</p>
+    </div>
+</header>
+<div class="container">
+    <div class="row g-4 mt-2">
+        {{ feature('house','Home Page','Attractive welcome section;Subject-wise navigation;Quick access to study
+        materials;Quiz and programming shortcuts;Responsive interface','index') }}
+        {{ feature('journal-bookmark','Study Materials','Python, C, Java, DBMS and English;Upload PDF, PPT, PPTX, DOC,
+        DOCX (admin);Search and filter;View PDFs and download all files;Title, subject and description','materials') }}
+        {{ feature('patch-question','Quiz Section','Subject-wise quizzes;Multiple-choice questions;Automatic
+        scoring;Correct answer display;Results and performance summary','quiz') }}
+        {{ feature('code-slash','Python Learning','Beginner-friendly tutorials;Variables, data types, loops, functions,
+        lists;Sample programs with explanations;Practice questions;Predict-the-output activities','python_learning') }}
+        {{ feature('shield-lock','Admin Upload System','Secure admin login;Upload form with title, subject,
+        description;Upload from computer;Edit and delete;File type and 10 MB size checks;SQLite storage','login') }}
+        {{ feature('speedometer2','Student Dashboard','Student profile;Latest study materials;Subject shortcuts;Quiz
+        scores;Learning progress','dashboard') }}
+    </div>
+    <h3 class="mt-5">Subjects</h3>
+    {% for s in SUBJECTS %}<a class="btn btn-outline-primary me-2 mb-2" href="{{ url_for('materials', subject=s) }}">{{
+        s }}</a>{% endfor %}
+    <h3 class="mt-4">Technology Stack</h3>
+    <div class="row g-3">
+        {% for icon, k, v in [('filetype-html','Frontend','HTML5, CSS3, JavaScript'),('server','Backend','Python
+        Flask'),('database','Database','SQLite'),('key','Authentication','Secure session-based login'),('folder','File
+        Storage','Server-side upload directory'),('phone','Responsive UI','Mobile and desktop')] %}
+        <div class="col-sm-6 col-lg-4">
+            <div class="card p-3 h-100"><i class="bi bi-{{ icon }} icon"></i><b>{{ k }}</b>{{ v }}</div>
+        </div>{% endfor %}
+    </div>
+    <h3 class="mt-5">Goals and Benefits</h3>
+    <div class="row g-3">
+        {% for icon, t in [('unlock','Easy access to study materials'),('diagram-3','Organized subject-wise
+        learning'),('cpu','Improved programming knowledge'),('ui-checks','Self-assessment with
+        quizzes'),('emoji-smile','Student-friendly digital learning'),('collection','Centralized educational
+        resources')] %}
+        <div class="col-sm-6 col-lg-4">
+            <div class="card grad p-3 h-100"><i class="bi bi-{{ icon }} fs-2"></i>{{ t }}</div>
+        </div>{% endfor %}
+    </div>
+</div>
+{% endblock %}
